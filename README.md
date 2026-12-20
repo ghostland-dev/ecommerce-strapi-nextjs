@@ -1,111 +1,82 @@
-### Master E-commerce Strapi Next.js App
+# Recipito: Strapi + Next.js
 
-The **Master E-commerce Strapi Next.js App** is a comprehensive e-commerce application template that combines the power of Strapi for backend content management and Next.js for frontend development. This app is designed to offer a seamless and scalable solution for building modern e-commerce platforms.
+[![Docs](https://github.com/ghostland-dev/ecommerce-strapi-nextjs/actions/workflows/pages.yml/badge.svg)](https://ghostland-dev.github.io/ecommerce-strapi-nextjs/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Strapi](https://img.shields.io/badge/Strapi-4-4945FF?logo=strapi&logoColor=white)](https://strapi.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-#### Key Features
+**Recipito** is a recipe and restaurant platform. Restaurants publish recipes, with photos, difficulty, preparation time, ingredients and steps, in a **Strapi** headless CMS. Visitors browse them in a **Next.js 14** frontend and sign in with email/password, GitHub, Google or Discord through **NextAuth**.
 
-1. **Strapi Backend:**
-   - **Content Management:** Utilize Strapi's headless CMS capabilities for flexible content management.
-   - **User Authentication:** Built-in user authentication and authorization.
-   - **API Integration:** RESTful and GraphQL APIs for data interaction.
-   - **Customizable:** Easily extend and customize the backend to fit specific needs.
+**Documentation:** https://ghostland-dev.github.io/ecommerce-strapi-nextjs/
 
-2. **Next.js Frontend:**
-   - **Server-Side Rendering (SSR):** Improved SEO and initial load performance with SSR.
-   - **Static Site Generation (SSG):** Pre-render pages at build time for enhanced performance.
-   - **Dynamic Routing:** Efficient handling of dynamic routes.
-   - **API Routes:** Serverless functions for backend logic without needing a separate server.
+> The repository name dates from the original plan for an e-commerce template. The project became a recipe platform; the name was kept so existing links keep working.
 
-3. **E-commerce Functionality:**
-   - **Product Management:** Add, update, and manage products with ease.
-   - **Shopping Cart:** User-friendly shopping cart interface.
-   - **Checkout Process:** Secure and smooth checkout experience.
-   - **Order Management:** Track and manage customer orders.
+## Features
 
-4. **User Interface:**
-   - **Responsive Design:** Optimized for all devices (mobile, tablet, desktop).
-   - **Modern UI/UX:** Clean and intuitive user interface.
-   - **Theme Customization:** Easily change themes and styles to match branding.
+- Recipe catalogue with photo, difficulty, preparation time and author
+- Recipe pages with ingredients (quantity and unit) and step-by-step instructions
+- Restaurant pages with photos, opening hours and location
+- Sign-in with email/password (Strapi users) or OAuth (GitHub, Google, Discord)
+- Protected pages (`/recettes`, `/profile`) through NextAuth middleware
+- Strapi admin panel to manage content, media and permissions
+- Strapi token kept server-side: the browser only calls the app's own API routes
 
-5. **Performance and Scalability:**
-   - **Optimized Performance:** Leveraging Next.js features like code splitting and image optimization.
-   - **Scalable Architecture:** Designed to handle growing traffic and data.
+## Quick start
 
-6. **Integration and Extensibility:**
-   - **Payment Gateway Integration:** Easily integrate with popular payment gateways (Stripe, PayPal, etc.).
-   - **Third-Party Integrations:** Connect with various third-party services and tools.
-   - **Plugin System:** Extend functionality through Strapi and Next.js plugins.
+Requirements: Node.js 18 or 20.
 
-7. **Developer Experience:**
-   - **Monorepo Structure:** Organize code in a monorepo for better management.
-   - **TypeScript Support:** Full support for TypeScript for type safety.
-   - **Custom Hooks:** Utilize React hooks for state management and logic encapsulation.
+```bash
+git clone https://github.com/ghostland-dev/ecommerce-strapi-nextjs.git
+cd ecommerce-strapi-nextjs
 
-#### Getting Started
+# 1. Strapi backend
+cd server-strapi
+cp .env.example .env        # fill in the secrets
+npm install
+npm run develop             # admin panel: http://localhost:1337/admin
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/username/master-e-commerce-strapi-nextjs-app.git
-   cd master-e-commerce-strapi-nextjs-app
-   ```
+# 2. Next.js frontend (in another terminal)
+cd frontend
+cp .env.example .env.local  # set STRAPI_API_HOST, STRAPI_TOKEN and NEXTAUTH_SECRET
+npm install
+npm run dev                 # http://localhost:3000
+```
 
-2. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
+The [getting started guide](https://ghostland-dev.github.io/ecommerce-strapi-nextjs/getting-started/) explains how to create the Strapi API token and set the public permissions.
 
-3. **Setup Environment Variables:**
-   - Create a `.env` file and add necessary environment variables for Strapi and Next.js.
+## Tech stack
 
-4. **Run the Application:**
-   - **Start Strapi Backend:**
-     ```bash
-     cd backend
-     npm run develop
-     ```
-   - **Start Next.js Frontend:**
-     ```bash
-     cd frontend
-     npm run dev
-     ```
+| Part | Technologies |
+|------|--------------|
+| Frontend | Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Flowbite, NextAuth |
+| Backend | Strapi 4.20, TypeScript, Users & Permissions plugin |
+| Database | SQLite by default; MySQL or PostgreSQL through environment variables |
 
-5. **Access the Application:**
-   - Strapi Admin Panel: `http://localhost:1337/admin`
-   - Next.js Frontend: `http://localhost:3000`
+## Project structure
 
-#### Documentation and Support
+```text
+frontend/         Next.js 14 app (App Router)
+  src/app/        pages, layouts and API routes
+  src/components/ UI components
+  src/db/         server-side Strapi client (uses the API token)
+  src/lib/        browser-side client (calls the app's API routes)
+  src/libs/       NextAuth configuration
+server-strapi/    Strapi 4 backend
+  src/api/        content types: recette, etape, ingredient, restaurant
+  config/         server, database, admin and plugin settings
+docs/             documentation site (MkDocs Material)
+```
 
-- **Comprehensive Documentation:** Detailed documentation available for installation, configuration, and customization.
-- **Community Support:** Join the community forum for support and discussions.
-- **Professional Support:** Option for premium support and custom development services.
+## Contributing
 
-### Conclusion
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The **Master E-commerce Strapi Next.js App** offers a robust foundation for building feature-rich e-commerce platforms. With its modular architecture, developer-friendly tools, and extensive functionality, it enables developers to create high-performance and scalable online stores efficiently.
+## License
 
-## Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fghostland-dev%2Fecommerce-strapi-nextjs&root-directory=frontend)
-
-Click the button to deploy your own copy on Vercel in one step.
-
-The app lives in the `frontend` folder, which the button sets as the Vercel root directory.
-
-Set these environment variables in the Vercel project settings (see `.env.example`):
-
-- `DISCORD_CLIENT_ID`
-- `DISCORD_CLIENT_SECRET`
-- `GITHUB_ID`
-- `GITHUB_SECRET`
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
-- `NEXTAUTH_SECRET`
-- `STRAPI_API_HOST`
-- `STRAPI_TOKEN`
+Released under the [MIT License](LICENSE).
 
 ## Author
 
-**Ismail.M**, Software Engineer & DevOps
-
-- GitHub: [@ghostland-dev](https://github.com/ghostland-dev)
-- Website: [ismail-mouyahada.com](https://www.ismail-mouyahada.com)
+**Ismail Mouyahada**, Software Engineer and DevSecOps
+[GitHub](https://github.com/ghostland-dev) · [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/) · [Website](https://www.ismail-mouyahada.com)

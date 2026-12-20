@@ -6,11 +6,11 @@ export function ListLinks() {
   return (
     <>
       <ul className="text-sm mt-6 hidden md:block" id="menu">
-       <LinkSidebar icon={faHome} link="/" title="Accueil"/>
+       <LinkSidebar icon={faHome} link="/" title="Home"/>
        <LinkSidebar icon={faBuilding} link="/restaurants" title="Restaurants"/>
-       <LinkSidebar icon={faMedal} link="/recettes" title="Recettes"/>
-       <LinkSidebar icon={faTimes} link="/horaires" title="Horaires"/>
-       <LinkSidebar icon={faInfo} link="/propos" title="à propos"/>
+       <LinkSidebar icon={faMedal} link="/recettes" title="Recipes"/>
+       <LinkSidebar icon={faTimes} link="/horaires" title="Opening hours"/>
+       <LinkSidebar icon={faInfo} link="/propos" title="About"/>
   
       </ul>
     </>

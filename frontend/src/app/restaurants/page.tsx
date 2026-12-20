@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
-import { fetchRecipes } from "@/db/fetchData";
+import { fetchRecipes } from "@/lib/api";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Recette, StrapiEntity } from "../types/Strapi";
 import { ErrorComponent } from "../ErrorComponent";
@@ -43,13 +43,13 @@ export default function Home() {
         <main className="bg-gray-100 px-16 py-6 lg:col-span-7 min-h-screen">
           <AuthNav />
           <Header
-            title="Recettes"
-            description="Actualité de jour sur Recipito"
+            title="Recipes"
+            description="Today on Recipito"
           />
           {loading ? (
             <Loader />
           ) : error ? (
-            <ErrorComponent message={"Une erreur est survenue"} />
+            <ErrorComponent message={"Something went wrong"} />
           ) : (
             <div>
               <h4 className="font-bold mt-12 pb-2 border-b border-gray-200">

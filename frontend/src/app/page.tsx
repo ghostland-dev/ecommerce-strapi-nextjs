@@ -4,7 +4,7 @@ import { ButtonRecipito } from "@/components/ButtonRecipito";
 import { Header } from "@/components/Header";
 
 import { Sidebar } from "@/components/Sidebar";
-import { fetchRecipes } from "@/db/fetchData";
+import { fetchRecipes } from "@/lib/api";
 import { Recette, StrapiEntity } from "./types/Strapi";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Loader } from "./Loader";
@@ -40,7 +40,7 @@ export default function Home() {
       {loading ? (
         <Loader />
       ) : error ? (
-        <ErrorComponent message={"Une erreur est survenue"} />
+        <ErrorComponent message={"Something went wrong"} />
       ) : (
         <div>
           <>
@@ -58,13 +58,13 @@ export default function Home() {
                 </div>
                 <ul className="main-nav">
                   <li>
-                    <a href="/">Accueil</a>
+                    <a href="/">Home</a>
                   </li>
                   <li>
-                    <a href="/recettes">Recettes</a>
+                    <a href="/recettes">Recipes</a>
                   </li>
                   <li>
-                    <a href="/horaires">Horaires</a>
+                    <a href="/horaires">Opening hours</a>
                   </li>
                   <li>
                     <a href="/propos">Contact</a>
@@ -72,10 +72,10 @@ export default function Home() {
                 </ul>
               </div>
               <div className="hero">
-                <h1>Votre Restaurant vous partgez ces recettes ! </h1>
+                <h1>Recipes shared by your favourite restaurants</h1>
                 <div className="button-awesome">
                   <a href="/" className="btn btn-half">
-                    découvrez nos recettes
+                    Discover our recipes
                   </a>
                   <a href="/" className="btn btn-full">
                     Take Out

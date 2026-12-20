@@ -47,17 +47,17 @@ export default function AuthNav() {
         <div className="flex justify-center md:justify-end">
           <button
             type="button"
-            title="Déconnexion"
+            title="Sign out"
             onClick={() => signOut()}
             className=" p-2 mx-2 btn text-pink-600 border-primary md:border-2 hover:bg-pink-600 hover:text-white transition ease-out duration-500 "
           >
-            Déconnexion
+            Sign out
           </button>
         </div>
       ) : (
         <div className="flex justify-center md:justify-end">
-          <ButtonRecipito link="/login" title="Connexion" />
-          <ButtonRecipito link="/register" title="Inscription" />
+          <ButtonRecipito link="/login" title="Sign in" />
+          <ButtonRecipito link="/register" title="Sign up" />
         </div>
       )}
     </>

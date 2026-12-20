@@ -13,7 +13,7 @@ export default async function Profile() {
     <>
      <AuthLayout>
      <Header
-        title="vous être sur votre profile"
+        title="Your profile"
         description="details de profile"
       />
       <section className="bg-slate-100  min-h-screen pt-20">

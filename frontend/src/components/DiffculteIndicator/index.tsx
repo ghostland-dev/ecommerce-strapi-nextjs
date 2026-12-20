@@ -15,7 +15,7 @@ export function DiffculteIndicator({ difficulty }: DiffculteIndicatorProps) {
       </div>
       
 
-       <div className='w-full flex justify-between'>  <span> Difficulté</span> <span className="text-right">{difficulty}%</span> </div>
+       <div className='w-full flex justify-between'>  <span>Difficulty</span> <span className="text-right">{difficulty}%</span> </div>
     </span>
     </>
   );

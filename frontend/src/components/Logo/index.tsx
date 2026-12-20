@@ -28,7 +28,7 @@ export function Logo() {
               <Navbar.Link className="text-start rounded-md shadow-sm shadow-gray-300 bg-gray-200 my-2 text-pink-600border-0 font-bold " href="/accueil" active={true}> Home </Navbar.Link>
               <Navbar.Link className="text-start rounded-md shadow-sm shadow-gray-300 bg-gray-200 my-2 text-pink-600border-0 font-bold " href="/restaurants">About</Navbar.Link>
               <Navbar.Link className="text-start rounded-md shadow-sm shadow-gray-300 bg-gray-200 my-2 text-pink-600border-0 font-bold " href="/recettes">Services</Navbar.Link>
-              <Navbar.Link className="text-start rounded-md shadow-sm shadow-gray-300 bg-gray-200 my-2 text-pink-600border-0 font-bold " href="/propos">Propos</Navbar.Link>
+              <Navbar.Link className="text-start rounded-md shadow-sm shadow-gray-300 bg-gray-200 my-2 text-pink-600border-0 font-bold " href="/propos">About</Navbar.Link>
             </Navbar.Collapse>
           </Navbar> */}
         </div>

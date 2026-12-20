@@ -5,7 +5,7 @@ import { Loader } from "@/app/Loader";
 import { Etape, Ingredient, Recette, StrapiEntity } from "@/app/types/Strapi";
 
 import Image from "next/image";
-import { fetchRecipe } from "@/db/fetchData";
+import { fetchRecipe } from "@/lib/api";
 import { Slider } from "@/components/Slider";
  
 

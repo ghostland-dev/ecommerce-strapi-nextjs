@@ -4,7 +4,7 @@ import { ButtonRecipito } from "@/components/ButtonRecipito";
 import { Header } from "@/components/Header";
 
 import { Sidebar } from "@/components/Sidebar";
-import { fetchRecipes } from "@/db/fetchData";
+import { fetchRecipes } from "@/lib/api";
  
 import { RecipeCard } from "@/components/RecipeCard";
 import { Recette, StrapiEntity } from "../types/Strapi";
@@ -42,21 +42,21 @@ export default function Home() {
         <Sidebar key={1} attributes="lg:col-span-1 md:flex md:justify-start p-6 shadow-md" />
         <main className="bg-gray-100 px-16 py-6 lg:col-span-7 min-h-screen">
           <div className="flex justify-center md:justify-end">
-            <ButtonRecipito link="/login" title="Connexion" />
-            <ButtonRecipito link="/register" title="Inscription" />
+            <ButtonRecipito link="/login" title="Sign in" />
+            <ButtonRecipito link="/register" title="Sign up" />
           </div>
           <Header
-            title="Recettes"
-            description="Actualité de jour sur Recipito"
+            title="Recipes"
+            description="Today on Recipito"
           />
           {loading ? (
             <Loader />
           ) : error ? (
-            <ErrorComponent message={"Une erreur est survenue"} />
+            <ErrorComponent message={"Something went wrong"} />
           ) : (
             <div>
               <h4 className="font-bold mt-12 pb-2 border-b border-gray-200">
-                Dernières recettes
+                Latest recipes
               </h4>
               <div className="mt-8 grid lg:grid-cols-3 gap-10">
                 {recipes?.map((recipe, index: number) => (

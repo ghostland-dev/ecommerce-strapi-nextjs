@@ -1,3 +1,4 @@
+// Server-side only: these helpers use STRAPI_TOKEN. Browser code must use src/lib/api.ts.
 import { Recette, StrapiEntity } from "@/app/types/Strapi";
 
  
@@ -70,7 +71,7 @@ interface Credentials {
 
 export const getUser = async (credentials: Credentials) => {
     try {
-        const response = await axios.post(`${process.env.STRAPI_API_HOST}auth/local`, {
+        const response = await axios.post(`${process.env.STRAPI_API_HOST}/api/auth/local`, {
             identifier: credentials.email,
             password: credentials.password,
         });

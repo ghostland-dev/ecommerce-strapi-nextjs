@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+    // Only public values belong here: they are inlined into the browser bundle.
+    // Secrets (NEXTAUTH_SECRET, STRAPI_TOKEN) are read from process.env on the server.
     env:{
-        NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
-        STRAPI_TOKEN: process.env.STRAPI_TOKEN,
         STRAPI_API_HOST: process.env.STRAPI_API_HOST,
     },
 

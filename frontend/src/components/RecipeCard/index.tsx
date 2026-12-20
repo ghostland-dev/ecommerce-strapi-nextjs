@@ -28,7 +28,7 @@ export function RecipeCard({ recette, index, key, id }: { recette: Recette, inde
           <span className="font-bold">{recette.nom_recette}</span>
 
           <span className="block text-gray-500 text-sm">
-            Proposé par{" "}
+            Shared by{" "}
             {recette.users_permissions_user?.data?.attributes?.username}
    <span>         {recette?.id}</span>
           </span>

@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Recipito",
-  description: "Votre restaurant favori, très bon, très gourmand !",
+  description: "Recipes shared by your favourite restaurants.",
   manifest: "/manifest.json",
 };
 
@@ -24,7 +24,7 @@ const session = await getServerSession(authOptions);
  
 
   return (
-    <html lang="fr">
+    <html lang="en">
       <body className={inter.className}>
         {/* <Suspense unstable_expectedLoadTime={5} fallback={<Loader />}> */}
           {children}
